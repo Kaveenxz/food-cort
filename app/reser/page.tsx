@@ -182,6 +182,7 @@ export default function ReservationsPage() {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <GlassInput
+                    id="name"
                     label="Full Name"
                     placeholder="Enter your full name"
                     value={formState.name}
@@ -189,6 +190,7 @@ export default function ReservationsPage() {
                     error={errors.name}
                   />
                   <GlassInput
+                    id="email"
                     label="Email Address"
                     type="email"
                     placeholder="your@email.com"
@@ -197,6 +199,7 @@ export default function ReservationsPage() {
                     error={errors.email}
                   />
                   <GlassInput
+                    id="phone"
                     label="Phone Number"
                     type="tel"
                     placeholder="+94 77 123 4567"
@@ -205,23 +208,28 @@ export default function ReservationsPage() {
                     error={errors.phone}
                   />
                   <GlassInput
+                    id="occasion"
                     label="Occasion (Optional)"
                     placeholder="Birthday, Anniversary, etc."
                     value={formState.occasion}
                     onChange={(e) => handleChange("occasion", e.target.value)}
                   />
-                  <GlassInput
-                    label={
-                      <span className="flex items-center gap-2">
-                        <Calendar size={14} /> Date
-                      </span>
-                    }
-                    type="date"
-                    value={formState.date}
-                    onChange={(e) => handleChange("date", e.target.value)}
-                    error={errors.date}
-                  />
+                  <div className="flex items-center gap-2 mb-2">
+  <Calendar size={14} className="text-[#c9a96e]" />
+  <label htmlFor="date" className="text-xs uppercase tracking-[0.2em] text-[#c9a96e] font-medium">
+    Date
+  </label>
+</div>
+<GlassInput
+  id="date"
+  label=""   // hide the component's label via CSS or leave empty
+  type="date"
+  value={formState.date}
+  onChange={(e) => handleChange("date", e.target.value)}
+  error={errors.date}
+/>
                   <GlassSelect
+                    id="time"
                     label={
                       <span className="flex items-center gap-2">
                         <Clock size={14} /> Time
@@ -233,6 +241,7 @@ export default function ReservationsPage() {
                     error={errors.time}
                   />
                   <GlassSelect
+                    id="guests"
                     label={
                       <span className="flex items-center gap-2">
                         <Users size={14} /> Number of Guests
@@ -246,10 +255,15 @@ export default function ReservationsPage() {
                 </div>
 
                 <div className="mt-6">
-                  <label className="block text-xs uppercase tracking-[0.2em] text-[#c9a96e] font-medium mb-2">
+                  {/* Fixed: label associated with textarea via htmlFor and id */}
+                  <label
+                    htmlFor="specialRequests"
+                    className="block text-xs uppercase tracking-[0.2em] text-[#c9a96e] font-medium mb-2"
+                  >
                     Special Requests
                   </label>
                   <textarea
+                    id="specialRequests"
                     rows={4}
                     placeholder="Dietary requirements, allergies, seating preferences..."
                     value={formState.specialRequests}

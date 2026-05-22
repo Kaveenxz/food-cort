@@ -1,10 +1,10 @@
 // components/GlassSelect.tsx
 "use client";
 
-import { forwardRef, SelectHTMLAttributes } from "react";
+import { forwardRef, SelectHTMLAttributes, ReactNode } from "react";
 
 interface GlassSelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
-  label: string;
+  label: ReactNode;  // ← changed from string to ReactNode
   options: { value: string; label: string }[];
   error?: string;
 }
